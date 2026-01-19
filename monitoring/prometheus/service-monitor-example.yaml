@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: service-a-sm
+  namespace: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: service-a
+  namespaceSelector:
+    any: true
+  endpoints:
+  - port: http
+    path: /
+    interval: 30s
